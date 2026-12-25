@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="282.5" viewBox="0 0 784 226" role="img" aria-labelledby="heading summary" lang="pl">
+  <title id="heading">Jedna para nart jest wolna przez siedem godzin</title>
+  <desc id="summary">Trzy pary w wypożyczalni. Grupa A używa dwóch od 9 do 12. O 12 grupa B wypożycza dwie do 16. Jedna para jest wolna od 9 do 16.</desc>
+  <rect x="1" y="1" width="782" height="224" rx="18" fill="#121d35" stroke="#394a69"/>
+  <g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" font-size="28" fill="#eff5ff">
+    <text x="42" y="39">09:00</text>
+    <text x="342" y="39" text-anchor="middle">12:00</text>
+    <text x="742" y="39" text-anchor="end">16:00</text>
+    <path d="M42 50H742 M42 47v12 M142 50v7 M242 50v7 M342 47v12 M442 50v7 M542 50v7 M642 50v7 M742 47v12" fill="none" stroke="#9eafce" stroke-width="2"/>
+    <rect x="42" y="69" width="297" height="56" rx="9" fill="#ffb38f"/>
+    <rect x="345" y="69" width="397" height="56" rx="9" fill="#98c4ff"/>
+    <g fill="#101c33" text-anchor="middle">
+      <text x="190" y="106">Grupa A · 2 pary</text>
+      <text x="543" y="106">Grupa B · 2 pary</text>
+    </g>
+    <rect x="42" y="139" width="700" height="60" rx="9" fill="#123d3d" stroke="#67d5b9" stroke-width="2"/>
+    <path d="M67 169H117 M667 169H717" stroke="#67d5b9" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="67" cy="169" r="5" fill="#94efd3"/>
+    <circle cx="717" cy="169" r="5" fill="#94efd3"/>
+    <text x="392" y="178" fill="#b9ffe6" text-anchor="middle">1 para wolna przez pełne 7 godzin</text>
+  </g>
+</svg>
