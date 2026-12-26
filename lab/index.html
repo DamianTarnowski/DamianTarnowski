@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Try eight small decisions from Damian Tarnowski’s .NET projects. Move a ski return, change a ranking, or follow a late receipt. In English and Polish.">
+  <meta property="og:title" content="Eight working examples · Damian Tarnowski">
+  <meta property="og:description" content="When can three pairs of skis serve five people? Shift one return by 15 minutes. Then follow the calculation back to the code.">
+  <meta property="og:image" content="https://app.aidamian.uk/portfolio/cover.png">
+  <meta property="og:image:alt" content="An orange gondola crossing snowy mountains. Eight interactive examples from Damian Tarnowski’s .NET projects.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://app.aidamian.uk/portfolio/">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Eight interactive examples · Damian Tarnowski</title>
+  <link rel="canonical" href="https://app.aidamian.uk/portfolio/">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="preload" href="./outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./samples.js"></script>
+  <script defer src="./logic.js"></script>
+  <script defer src="./art.js"></script>
+  <script defer src="./lessons.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a id="skip" href="#workspace" class="skip">Skip to example</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="https://github.com/DamianTarnowski">
+        <img src="./mark.svg" width="37" height="37" alt="">
+        <span>Damian Tarnowski</span>
+      </a>
+      <span class="descriptor" id="descriptor">Interactive portfolio</span>
+      <div class="tools">
+        <a id="github" href="https://github.com/DamianTarnowski">GitHub</a>
+        <div class="language" id="language" role="group" aria-label="Language">
+          <a lang="en" hreflang="en" id="en" href="#en/skis" aria-label="EN · English">EN</a>
+          <a lang="pl" hreflang="pl" id="pl" href="#pl/skis" aria-label="PL · Polski">PL</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="wrap layout" id="layout" hidden>
+    <aside id="rail">
+      <button id="menu" class="menu" type="button" aria-expanded="false" aria-controls="nav"></button>
+      <nav id="nav" aria-label="Examples">
+        <h2 class="eyebrow" id="nav-head">Eight examples</h2>
+        <ol id="examples"></ol>
+        <div id="reading"></div>
+      </nav>
+    </aside>
+    <main id="workspace" tabindex="-1">
+      <div class="cover" id="cover">
+        <div id="scene" aria-hidden="true"></div>
+        <div class="cover-copy">
+          <div class="eyebrow" id="project"></div>
+          <h1 id="question"></h1>
+          <p id="premise"></p>
+        </div>
+      </div>
+      <section id="experiment" aria-labelledby="question">
+        <div id="panel">
+          <div class="settings">
+            <div class="panel-top">
+              <h2 id="adjust"></h2>
+              <button id="reset" type="button" class="plain"></button>
+            </div>
+            <div id="controls"></div>
+          </div>
+          <div class="results">
+            <div id="drawing"></div>
+            <div class="result" id="result" role="status" aria-atomic="true"></div>
+          </div>
+        </div>
+        <div class="explainer">
+          <details id="explain">
+            <summary id="explain-title"></summary>
+            <div id="notes"></div>
+          </details>
+          <div class="actions">
+            <a id="source"></a>
+            <button type="button" id="share" class="plain"></button>
+          </div>
+        </div>
+        <div id="copy-fallback" hidden>
+          <label for="url" id="copy-label"></label>
+          <input readonly id="url" type="text">
+        </div>
+        <span class="sr" id="notice" role="status"></span>
+      </section>
+      <nav id="paging" aria-label="Other examples"></nav>
+    </main>
+  </div>
+  <div class="wrap fallback" id="fallback">
+    <h1>Eight decisions from seven projects</h1>
+    <p>These examples use JavaScript in your browser. You can also <a href="https://github.com/DamianTarnowski/DamianTarnowski/blob/main/GUIDE.md">read the examples and their answers</a> on GitHub.</p>
+    <p lang="pl">Pokaz wymaga JavaScriptu. Na GitHubie możesz też <a href="https://github.com/DamianTarnowski/DamianTarnowski/blob/main/GUIDE.pl.md">przeczytać przykłady z odpowiedziami</a>.</p>
+  </div>
+  <footer class="wrap" id="foot">
+    <span id="privacy"></span>
+    <a id="how" href="https://github.com/DamianTarnowski/DamianTarnowski/tree/main/checks">Methods</a>
+  </footer>
+</body>
+</html>

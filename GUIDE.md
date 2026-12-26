@@ -1,16 +1,31 @@
-# Seven questions you can check
+# Eight questions you can try
 
-[Profile](README.md) · [Po polsku](GUIDE.pl.md)
+[Profile](README.md) · [Po polsku](GUIDE.pl.md) · **[Open the interactive examples](https://app.aidamian.uk/portfolio/#en/skis)**
 
-Pick a question and predict the result. Open the answer to see the reasoning and the code behind it. Each project link points to a specific revision so the examples stay reproducible.
+Make a prediction, change one setting and see what happens. All eight examples run in your browser without an account. [Data and checks](checks/README.md) explains which results are recorded and which ones are calculated as you go.
 
-The first example runs from a single HTML file. For the others, open the linked project. Choose **Download ZIP** from the **Code** menu and extract the archive. Start in the project root. Examples 2–7 use the .NET 11 SDK. For question 6 you’ll also need Rust and a C/C++ compiler. For question 7 you’ll need a disposable PostgreSQL database. None of these exercises sends a prompt to a paid model. Building from source for the first time may download packages.
+**To reproduce a result from source**, follow the project link to the exact revision and download the ZIP from **Code**. Commands start in the extracted project root. For the .NET examples use the .NET 11 SDK. The tokenizer also needs Rust and a C/C++ compiler. The full rental catalog uses a disposable PostgreSQL database. The sample commands require no paid model calls.
 
-## 1. Which gate is open after 22:00?
+## 1. Can three pairs of skis serve five people?
 
-[WPFLLM](https://github.com/DamianTarnowski/WPFLLM/tree/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207) · [Observatory file](https://github.com/DamianTarnowski/WPFLLM/blob/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207/docs/observatory.html)
+**[Move the return](https://app.aidamian.uk/portfolio/#en/skis)** · [RentSpot](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/CASE_STUDY.md) · [Try the offline file](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/docs/availability.html)
 
-Open the observatory file on GitHub, choose **Download raw file** and open it in a browser. Select **EN** and set the limit to **256 bytes**. The query `gat` matches the beginning of “gate”. What changes when you raise the evidence limit from 256 to 320 bytes?
+Two skiers return their skis at noon. Two others start then. Joanna needs a pair from 09:00 to 16:00. What if one of the morning rentals ends at 12:15?
+
+<details>
+<summary>Check the overlap</summary>
+
+**Joanna can start at 12:15.** With both returns at noon one pair is always free. The delay uses the last available pair from 12:00 to 12:15. Try moving the pickup to the first free slot and keep the return at 16:00.
+
+[Add a second clash with a cart hold](https://app.aidamian.uk/portfolio/#en/skis?drop=13&hold=1) · [Check all 850 cases](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/SportRental.Admin.Tests/Integration/SkiAvailabilityExampleTests.cs)
+
+</details>
+
+## 2. Which gate is open after 22:00?
+
+**[Try the 256 B limit](https://app.aidamian.uk/portfolio/#en/reader?size=0)** · [WPFLLM](https://github.com/DamianTarnowski/WPFLLM/tree/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207) · [Observatory file](https://github.com/DamianTarnowski/WPFLLM/blob/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207/docs/observatory.html)
+
+With the query `gat`, what changes when the evidence limit increases from **256** to **320 bytes**?
 
 <details>
 <summary>Check the passage</summary>
@@ -19,15 +34,15 @@ At 256 bytes you get a shuttle notice. It tells you where to catch a bus. At 320
 
 ![The observatory reader with a source range highlighted in the handbook.](https://raw.githubusercontent.com/DamianTarnowski/WPFLLM/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207/docs/assets/observatory.png)
 
-The page replays ten recorded search results from two small SQLite libraries. Use **Compare with source** to check the selected quote.
+The browser replays ten results from two SQLite libraries. Expand **How it works** to compare a quote with the recorded source. For the standalone version, use **Download raw file** on the observatory file above and open it offline.
 
 [Run the underlying C# example](https://github.com/DamianTarnowski/WPFLLM/blob/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207/docs/PASSAGES.md)
 
 </details>
 
-## 2. Can two second places beat a first?
+## 3. Can two second places beat a first?
 
-[LLM Memory](https://github.com/DamianTarnowski/llm-memory/tree/d62a0e9c7637cb15343e9245ca74f95006b683ad)
+**[Change a rank](https://app.aidamian.uk/portfolio/#en/ranking)** · [LLM Memory](https://github.com/DamianTarnowski/llm-memory/tree/d62a0e9c7637cb15343e9245ca74f95006b683ad)
 
 A skier needs the collection desk. Two searches put the right note second. Each puts a different document first. Neither of those winners appears in the other list. With equal weights, which note wins?
 
@@ -38,26 +53,26 @@ The collection desk wins. In this example a result adds `1 / (60 + rank)` to its
 
 ![Collection desk wins with two contributions of about 0.01613 each. The two other notes have about 0.01639 each in total.](https://raw.githubusercontent.com/DamianTarnowski/llm-memory/d62a0e9c7637cb15343e9245ca74f95006b683ad/docs/images/ranking-lab.png)
 
-From the project root, run `cd src/Memory.Web` and then `dotnet run -c Release -lp ranking`. Open the local lab and choose **Show the tie**. The desk moves to position 62 in both lists. Now `2 / (60 + 62) = 1 / 61`. All three tie. Move the desk to rank 63 on both lists. The map and the terms now share first place.
+From the project root, run `cd src/Memory.Web` and then `dotnet run -c Release -lp ranking`. Open `http://127.0.0.1:51185/ranking` and choose **Show the tie**. The desk moves to position 62 in both lists. Now `2 / (60 + 62) = 1 / 61`. All three tie. Move the desk to rank 63 on both lists. The map and the terms now share first place.
 
-[Open the local lab](http://127.0.0.1:51185/ranking) · [Calculation and controls](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/docs/RANKING.md) · [Shared scoring code](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/src/Memory.Domain/SearchFusion.cs)
+[Calculation and controls](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/docs/RANKING.md) · [Shared scoring code](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/src/Memory.Domain/SearchFusion.cs)
 
 </details>
 
-## 3. How much text is new in the second passage?
+## 4. How much text is new in the second passage?
 
-[RAG Admin Panel](https://github.com/DamianTarnowski/RAGAdminPanel/tree/1cf817d66eaba9d454408486f391a7a0a355614a)
+**[Select a passage](https://app.aidamian.uk/portfolio/#en/passages)** · [RAG Admin Panel](https://github.com/DamianTarnowski/RAGAdminPanel/tree/1cf817d66eaba9d454408486f391a7a0a355614a)
 
-Start `dotnet run --project tools/FragmentLab --launch-profile demo` in the project root. Once the app is running, open the sample below and select **Passage 2**.
-
-[Open the English sample](http://localhost:51842/?lang=en)
+Choose **Passage 2** with an overlap limit of 36.
 
 The range starts at 153 and ends just before 312. The first 36 UTF-16 units are shared with the previous passage.
 
 <details>
 <summary>Check the boundaries</summary>
 
-The passage contains **123 new units**. Its length is `312 − 153 = 159`, including 36 repeated units. Download the JSON and try rebuilding the source by omitting the overlap at the start of each passage.
+The passage contains **123 new units**. Its length is `312 − 153 = 159`, including 36 repeated units.
+
+To inspect your own text, run `dotnet run --project tools/FragmentLab --launch-profile demo` and open `http://localhost:51842/?lang=en`. Export the ranges as JSON. Try reconstructing the file by leaving out the overlap at the start of each passage.
 
 ![The English splitter shows the overlapping and new sections of a passage.](https://raw.githubusercontent.com/DamianTarnowski/RAGAdminPanel/1cf817d66eaba9d454408486f391a7a0a355614a/docs/images/passages.png)
 
@@ -65,9 +80,9 @@ The passage contains **123 new units**. Its length is `312 − 153 = 159`, inclu
 
 </details>
 
-## 4. Can a job reserve 35 cents?
+## 5. Can a job reserve 35 cents?
 
-[Ziarno](https://github.com/DamianTarnowski/ziarno-net/tree/5d5ee1690b28379b907cbd1cf7b1579bc3d5a170)
+**[Compare the timings](https://app.aidamian.uk/portfolio/#en/budget)** · [Ziarno](https://github.com/DamianTarnowski/ziarno-net/tree/5d5ee1690b28379b907cbd1cf7b1579bc3d5a170)
 
 The daily limit is one dollar. A summary has cost 20 cents. An export has reserved 60 cents for five minutes. Try the same 35-cent request for a caption after four minutes and after exactly five minutes.
 
@@ -82,9 +97,9 @@ From the repository root, run `cd samples/Budget`. Try `dotnet run -- 4`, then `
 
 </details>
 
-## 5. How much of a file arrived?
+## 6. How much of a file arrived?
 
-[Blob Chat Storage](https://github.com/DamianTarnowski/BlobChatStorage/tree/1a65ee677ce606e4d4cdf4c324c7ae2ad193c8bf)
+**[Confirm a part](https://app.aidamian.uk/portfolio/#en/transfer)** · [Blob Chat Storage](https://github.com/DamianTarnowski/BlobChatStorage/tree/1a65ee677ce606e4d4cdf4c324c7ae2ad193c8bf)
 
 The file `abcdefg` travels in three parts, numbered from zero. The server acknowledges `g`, then `abc`, then `g` again. What should the progress indicator say?
 
@@ -99,9 +114,9 @@ Try `dotnet run --project BlobChatStorage.ConsoleTest -- --json 7 3 2 0 2` from 
 
 </details>
 
-## 6. Do the Polish letters survive decoding?
+## 7. Do the Polish letters survive decoding?
 
-[LLMClient](https://github.com/DamianTarnowski/LLMClient/tree/1d7560ea13bb48f501b15871787099c4992d4965)
+**[Pick a token](https://app.aidamian.uk/portfolio/#en/tokens)** · [LLMClient](https://github.com/DamianTarnowski/LLMClient/tree/1d7560ea13bb48f501b15871787099c4992d4965)
 
 The C# client passes “Łódź i Gdańsk” to the native tokenizer. With the bundled vocabulary, how many IDs come back if both sequence markers are included?
 
@@ -116,9 +131,9 @@ The desktop check uses .NET 11, Rust and a C/C++ compiler. In the Android app, o
 
 </details>
 
-## 7. What does a weekend rental cost?
+## 8. What does a weekend rental cost?
 
-[RentSpot](https://github.com/DamianTarnowski/SportRental/tree/4ba7606feaf0b356b644929d612da8180ea3267c)
+**[Change the return](https://app.aidamian.uk/portfolio/#en/bikes)** · [RentSpot](https://github.com/DamianTarnowski/SportRental/tree/4ba7606feaf0b356b644929d612da8180ea3267c)
 
 In the sample catalog, pick a bike up at 09:00 on Saturday and return it at 17:00 on Sunday. The city bike in Gdynia costs 75 zł per day. The mountain bike in Zakopane costs 145 zł per day. How much should each map pin show?
 
@@ -129,7 +144,7 @@ The daily tariff covers two billable days. The map shows **150 zł in Gdynia** (
 
 ![Two Polish pickup points and their prices on a local map.](https://raw.githubusercontent.com/DamianTarnowski/SportRental/4ba7606feaf0b356b644929d612da8180ea3267c/docs/screenshots/04-map-locations-light.png)
 
-The application needs .NET 11 and an empty PostgreSQL test database. For an exercise without a database, open the ski example on GitHub and choose **Download raw file**. Open the saved file in a browser, choose **EN** and try a 12:15 return.
+The full catalog needs the .NET 11 SDK and a disposable PostgreSQL database. The browser comparison uses the sample rental rates, with no deposits or seasonal discounts.
 
 [Local catalog guide in Polish](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/docs/QUICKSTART.md) · [Ski example HTML](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/docs/availability.html) · [Map query](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/SportRental.Admin/Api/Endpoints.CatalogMap.cs) · [Search times](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/doc/measurements/catalog-search.json)
 

@@ -1,16 +1,31 @@
-# Siedem pytań do sprawdzenia
+# Osiem pytań do sprawdzenia
 
-[Profil](README.pl.md) · [English](GUIDE.md)
+[Profil](README.pl.md) · [English](GUIDE.md) · **[Otwórz interaktywny pokaz](https://app.aidamian.uk/portfolio/#pl/skis)**
 
-Wybierz pytanie i spróbuj przewidzieć wynik. Rozwiń odpowiedź, żeby prześledzić obliczenie i zajrzeć do kodu. Odnośniki prowadzą do konkretnych wersji projektów, więc przykłady można powtórzyć także po kolejnych zmianach.
+Spróbuj przewidzieć wynik, a potem zmień jedno ustawienie. Wszystkie przykłady działają w przeglądarce bez konta. [Dane i testy](checks/README.md) opisują po angielsku, które wyniki są zapisane, a które przeglądarka oblicza na bieżąco.
 
-Do pierwszej próby wystarczy przeglądarka i jeden plik HTML. W przykładach 2–7 otwórz kod wybranej wersji, pobierz ZIP z menu **Code** i rozpakuj go. Polecenia wykonuj w katalogu głównym projektu przy użyciu SDK .NET 11. W przykładzie 6 potrzebujesz także narzędzi Rust i kompilatora C/C++. W przykładzie 7 użyj osobnej, pustej bazy PostgreSQL. Żadne z tych ćwiczeń nie wysyła zapytania do płatnego modelu. Pierwsza kompilacja może pobrać pakiety z internetu.
+**Aby powtórzyć wynik z kodu**, otwórz odnośnik do wskazanej wersji projektu i pobierz ZIP z menu **Code**. Polecenia wykonuj w katalogu głównym rozpakowanego projektu. Do uruchomienia przykładów .NET użyj SDK .NET 11. Tokenizer wymaga też Rusta i kompilatora C/C++. Pełny katalog korzysta z osobnej pustej bazy PostgreSQL. Te próby nie wymagają płatnych wywołań modelu.
 
-## 1. Którą bramą wejść po 22?
+## 1. Czy trzy pary nart wystarczą pięciu osobom?
 
-[WPFLLM](https://github.com/DamianTarnowski/WPFLLM/tree/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207) · [Polski opis](https://github.com/DamianTarnowski/WPFLLM/blob/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207/README.pl.md) · [Plik obserwatorium](https://github.com/DamianTarnowski/WPFLLM/blob/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207/docs/observatory.html)
+**[Przesuń zwrot](https://app.aidamian.uk/portfolio/#pl/skis)** · [RentSpot](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/CASE_STUDY.md) · [Plik do pracy offline](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/docs/availability.html)
 
-Na GitHubie otwórz plik obserwatorium i wybierz **Download raw file**. Otwórz pobrany plik w przeglądarce. Wybierz **PL** i ustaw limit na **256 bajtów**. Co się zmieni, gdy dla zapytania `wejscie` zwiększysz limit z 256 do 320 bajtów?
+Dwie osoby zwracają narty w południe, dwie następne je odbierają. Joanna chce jeździć od 09:00 do 16:00. Co się zmieni, gdy jedna osoba odda narty o 12:15?
+
+<details>
+<summary>Sprawdź zajętość</summary>
+
+**Joanna może zacząć o 12:15.** Gdy obie pary wracają w południe, jedna para pozostaje wolna przez cały dzień. Spóźnienie zajmuje ostatnią parę od 12:00 do 12:15. Przesuń odbiór Joanny na pierwszy wolny termin i zostaw zwrot o 16:00.
+
+[Dodaj drugi konflikt z blokadą koszyka](https://app.aidamian.uk/portfolio/#pl/skis?drop=13&hold=1) · [Sprawdź 850 wariantów](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/SportRental.Admin.Tests/Integration/SkiAvailabilityExampleTests.cs)
+
+</details>
+
+## 2. Którą bramą wejść po 22?
+
+**[Sprawdź limit 256 B](https://app.aidamian.uk/portfolio/#pl/reader?size=0)** · [WPFLLM](https://github.com/DamianTarnowski/WPFLLM/tree/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207) · [Polski opis](https://github.com/DamianTarnowski/WPFLLM/blob/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207/README.pl.md) · [Plik obserwatorium](https://github.com/DamianTarnowski/WPFLLM/blob/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207/docs/observatory.html)
+
+Co zmieni się dla zapytania `wejscie`, gdy zwiększysz limit z **256** do **320 bajtów**?
 
 <details>
 <summary>Sprawdź cytat</summary>
@@ -19,7 +34,7 @@ Przy 256 bajtach nie mieści się żaden pasujący wiersz. Przy 320 pojawia się
 
 ![Czytnik pokazuje fragment instrukcji i zaznacza go w oryginalnym tekście.](https://raw.githubusercontent.com/DamianTarnowski/WPFLLM/53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207/docs/assets/observatory-pl.png)
 
-Plik zawiera dziesięć zapisanych wyników wyszukiwania w dwóch przykładowych bibliotekach SQLite. Wybierz **Porównaj ze źródłem**, żeby sprawdzić zaznaczony fragment.
+Pokaz odtwarza dziesięć wyników z dwóch bibliotek SQLite. Wybierz **Jak to działa**, żeby porównać cytat z zapisanym źródłem. Aby pracować offline, pobierz plik obserwatorium przez **Download raw file**, otwórz go i wybierz **PL**.
 
 Opcjonalnie pobierz kod i zainstaluj SDK .NET 11. W katalogu `tools/Passages` możesz wtedy powtórzyć wyszukiwanie poleceniem `dotnet run -- pl 320 wejscie`.
 
@@ -27,9 +42,9 @@ Opcjonalnie pobierz kod i zainstaluj SDK .NET 11. W katalogu `tools/Passages` mo
 
 </details>
 
-## 2. Czy dwa drugie miejsca wystarczą do wygranej?
+## 3. Czy dwa drugie miejsca wystarczą do wygranej?
 
-[LLM Memory](https://github.com/DamianTarnowski/llm-memory/tree/d62a0e9c7637cb15343e9245ca74f95006b683ad) · [Polski opis](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/README.pl.md)
+**[Zmień pozycję](https://app.aidamian.uk/portfolio/#pl/ranking)** · [LLM Memory](https://github.com/DamianTarnowski/llm-memory/tree/d62a0e9c7637cb15343e9245ca74f95006b683ad) · [Polski opis](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/README.pl.md)
 
 Szukasz miejsca odbioru nart. W dwóch zestawieniach notatka o stanowisku odbioru jest druga. W jednym zestawieniu wygrywa regulamin, w drugim mapa tras. Żadna z tych dwóch notatek nie występuje na drugiej liście. Którą notatkę dostaniesz po połączeniu wyników przy równych wagach?
 
@@ -40,26 +55,26 @@ Wygrywa **stanowisko odbioru**. Każde zestawienie dodaje notatce `1 / (60 + poz
 
 ![Stanowisko odbioru ma dwa składniki po około 0,01613 punktu, pozostałe notatki po jednym składniku około 0,01639.](https://raw.githubusercontent.com/DamianTarnowski/llm-memory/d62a0e9c7637cb15343e9245ca74f95006b683ad/docs/images/ranking-lab.png)
 
-W katalogu głównym projektu wykonaj `cd src/Memory.Web`, a potem `dotnet run -c Release -lp ranking`. Otwórz lokalne laboratorium i wybierz **Show the tie**. Stanowisko spada na pozycję 62 na obu listach. Teraz `2 / (60 + 62) = 1 / 61`. Wszystkie trzy notatki remisują. Przesuń stanowisko na pozycję 63 na obu listach. Wyprzedzą je regulamin i mapa, nadal z równą liczbą punktów.
+W katalogu głównym projektu wykonaj `cd src/Memory.Web`, a potem `dotnet run -c Release -lp ranking`. Otwórz `http://127.0.0.1:51185/ranking` i wybierz **Show the tie**. Stanowisko spada na pozycję 62 na obu listach. Teraz `2 / (60 + 62) = 1 / 61`. Wszystkie trzy notatki remisują. Przesuń stanowisko na pozycję 63 na obu listach. Wyprzedzą je regulamin i mapa, nadal z równą liczbą punktów.
 
-[Otwórz lokalne laboratorium](http://127.0.0.1:51185/ranking) · [Obliczenia i ustawienia](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/docs/RANKING.md) · [Kod łączenia wyników](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/src/Memory.Domain/SearchFusion.cs)
+[Obliczenia i ustawienia](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/docs/RANKING.md) · [Kod łączenia wyników](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/src/Memory.Domain/SearchFusion.cs)
 
 </details>
 
-## 3. Ile nowego tekstu jest w drugim fragmencie?
+## 4. Ile nowego tekstu jest w drugim fragmencie?
 
-[RAG Admin Panel](https://github.com/DamianTarnowski/RAGAdminPanel/tree/1cf817d66eaba9d454408486f391a7a0a355614a) · [Polski opis](https://github.com/DamianTarnowski/RAGAdminPanel/blob/1cf817d66eaba9d454408486f391a7a0a355614a/README.pl.md)
+**[Zaznacz fragment](https://app.aidamian.uk/portfolio/#pl/passages)** · [RAG Admin Panel](https://github.com/DamianTarnowski/RAGAdminPanel/tree/1cf817d66eaba9d454408486f391a7a0a355614a) · [Polski opis](https://github.com/DamianTarnowski/RAGAdminPanel/blob/1cf817d66eaba9d454408486f391a7a0a355614a/README.pl.md)
 
-W katalogu głównym uruchom `dotnet run --project tools/FragmentLab --launch-profile demo`. Gdy aplikacja będzie gotowa, otwórz poniższy przykład i wybierz **Fragment 2**.
-
-[Otwórz polski przykład](http://localhost:51842/?lang=pl)
+Wybierz **fragment 2** przy limicie powtórzenia równym 36.
 
 Zakres zaczyna się na pozycji 129 i kończy tuż przed 334. Pierwsze 36 jednostek UTF-16 występuje też w poprzednim fragmencie.
 
 <details>
 <summary>Sprawdź granice</summary>
 
-Nowy tekst zajmuje **169 jednostek UTF-16**. Cały fragment ma długość `334 − 129 = 205`. Odejmij 36 powtórzonych jednostek. Pobierz JSON i spróbuj odtworzyć dokument, pomijając na początku każdego fragmentu część wspólną.
+Nowy tekst zajmuje **169 jednostek UTF-16**. Cały fragment ma długość `334 − 129 = 205`. Odejmij 36 powtórzonych jednostek.
+
+Aby sprawdzić własny tekst, wykonaj `dotnet run --project tools/FragmentLab --launch-profile demo` i otwórz `http://localhost:51842/?lang=pl`. Pobierz zakresy jako JSON i odtwórz dokument, pomijając powtórzenia na początku kolejnych fragmentów.
 
 ![Notatka o zimorodku z zaznaczoną częścią wspólną i nowym tekstem.](https://raw.githubusercontent.com/DamianTarnowski/RAGAdminPanel/1cf817d66eaba9d454408486f391a7a0a355614a/docs/images/fragmenty.png)
 
@@ -67,9 +82,9 @@ Nowy tekst zajmuje **169 jednostek UTF-16**. Cały fragment ma długość `334 �
 
 </details>
 
-## 4. Czy wystarczy pieniędzy na kolejne zadanie?
+## 5. Czy wystarczy pieniędzy na kolejne zadanie?
 
-[Ziarno](https://github.com/DamianTarnowski/ziarno-net/tree/5d5ee1690b28379b907cbd1cf7b1579bc3d5a170)
+**[Sprawdź po 4 i 5 minutach](https://app.aidamian.uk/portfolio/#pl/budget)** · [Ziarno](https://github.com/DamianTarnowski/ziarno-net/tree/5d5ee1690b28379b907cbd1cf7b1579bc3d5a170)
 
 Dzienny limit wynosi dolara. Wygenerowanie streszczenia kosztowało 20 centów. Eksport danych zarezerwował 60 centów na pięć minut. Czy można zarezerwować kolejne 35 centów po czterech minutach? A dokładnie po pięciu?
 
@@ -84,9 +99,9 @@ W katalogu głównym projektu wykonaj `cd samples/Budget`. Uruchom `dotnet run -
 
 </details>
 
-## 5. Ile pliku już dotarło?
+## 6. Ile pliku już dotarło?
 
-[Blob Chat Storage](https://github.com/DamianTarnowski/BlobChatStorage/tree/1a65ee677ce606e4d4cdf4c324c7ae2ad193c8bf) · [Polski opis](https://github.com/DamianTarnowski/BlobChatStorage/blob/1a65ee677ce606e4d4cdf4c324c7ae2ad193c8bf/README.pl.md)
+**[Potwierdź część](https://app.aidamian.uk/portfolio/#pl/transfer)** · [Blob Chat Storage](https://github.com/DamianTarnowski/BlobChatStorage/tree/1a65ee677ce606e4d4cdf4c324c7ae2ad193c8bf) · [Polski opis](https://github.com/DamianTarnowski/BlobChatStorage/blob/1a65ee677ce606e4d4cdf4c324c7ae2ad193c8bf/README.pl.md)
 
 Plik `abcdefg` wysyłamy w trzech częściach numerowanych od zera. Serwer potwierdził najpierw `g`, potem `abc`, po czym drugi raz potwierdził `g`. Ile powinien pokazać pasek postępu?
 
@@ -101,9 +116,9 @@ W katalogu głównym projektu uruchom `dotnet run --project BlobChatStorage.Cons
 
 </details>
 
-## 6. Czy po odkodowaniu zostaną polskie litery?
+## 7. Czy po odkodowaniu zostaną polskie litery?
 
-[LLMClient](https://github.com/DamianTarnowski/LLMClient/tree/1d7560ea13bb48f501b15871787099c4992d4965) · [Polski opis](https://github.com/DamianTarnowski/LLMClient/blob/1d7560ea13bb48f501b15871787099c4992d4965/README.pl.md)
+**[Wybierz token](https://app.aidamian.uk/portfolio/#pl/tokens)** · [LLMClient](https://github.com/DamianTarnowski/LLMClient/tree/1d7560ea13bb48f501b15871787099c4992d4965) · [Polski opis](https://github.com/DamianTarnowski/LLMClient/blob/1d7560ea13bb48f501b15871787099c4992d4965/README.pl.md)
 
 Klient w C# przekazuje do biblioteki natywnej tekst „Łódź i Gdańsk”. Ile identyfikatorów zwróci dołączony tokenizator, jeśli liczymy również początek i koniec sekwencji?
 
@@ -118,9 +133,9 @@ Do próby na komputerze potrzebujesz .NET 11, narzędzi Rust i kompilatora C/C++
 
 </details>
 
-## 7. Ile kosztuje rower na weekend?
+## 8. Ile kosztuje rower na weekend?
 
-[RentSpot](https://github.com/DamianTarnowski/SportRental/tree/4ba7606feaf0b356b644929d612da8180ea3267c)
+**[Zmień termin](https://app.aidamian.uk/portfolio/#pl/bikes)** · [RentSpot](https://github.com/DamianTarnowski/SportRental/tree/4ba7606feaf0b356b644929d612da8180ea3267c)
 
 W przykładowym katalogu odbierasz rower w sobotę o 9 i zwracasz w niedzielę o 17. Rower miejski w Gdyni kosztuje 75 zł za dzień, a górski w Zakopanem 145 zł. Jaką kwotę pokaże mapa przy każdym punkcie?
 
@@ -131,7 +146,7 @@ W taryfie dziennej za ten termin płacisz za dwa dni. Mapa pokazuje **150 zł w 
 
 ![Mapa Polski z cenami przy punktach w Gdyni i Zakopanem.](https://raw.githubusercontent.com/DamianTarnowski/SportRental/4ba7606feaf0b356b644929d612da8180ea3267c/docs/screenshots/04-map-locations-light.png)
 
-Do uruchomienia przykładu potrzebujesz .NET 11 i pustej bazy testowej PostgreSQL. Bez instalacji możesz sprawdzić dostępność nart. Otwórz plik HTML na GitHubie, wybierz **Download raw file** i uruchom pobraną kopię. Naciśnij **Przykład ze zwrotem o 12:15**.
+Pełny katalog wymaga SDK .NET 11 i osobnej pustej bazy PostgreSQL. Porównanie w przeglądarce korzysta z przykładowych stawek bez kaucji i rabatów sezonowych.
 
 [Instrukcja uruchomienia](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/docs/QUICKSTART.md) · [Próba z rowerami](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/docs/QUICKSTART.md#dwa-rowery-jeden-weekend) · [Plik HTML z przykładem nart](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/docs/availability.html) · [Zapytanie mapy](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/SportRental.Admin/Api/Endpoints.CatalogMap.cs) · [Czasy wyszukiwania](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/doc/measurements/catalog-search.json)
 
