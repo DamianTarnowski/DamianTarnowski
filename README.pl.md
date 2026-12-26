@@ -16,7 +16,7 @@ Wypożyczalnia ma trzy pary nart. W południe dwie osoby zwracają narty, a kole
 
 Katalog działa na Blazorze, .NET 11 i PostgreSQL. Test sprawdza 850 kombinacji godziny zwrotu, godziny odbioru i stanu koszyka.
 
-**[Sprawdź późniejszy zwrot](https://app.aidamian.uk/portfolio/#pl/skis?drop=13)** · [Policz koszt weekendu](https://app.aidamian.uk/portfolio/#pl/bikes) · [Rezerwacja w 23 sekundy](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/docs/SHOWCASE.md#rezerwacja-na-telefonie) · [Algorytm](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/SportRental.Admin/Services/Guards/InventoryAvailability.cs) · [Sprawdź 850 wariantów](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/SportRental.Admin.Tests/Integration/SkiAvailabilityExampleTests.cs)
+**[Sprawdź późniejszy zwrot](https://app.aidamian.uk/portfolio/#pl/skis?drop=13)** · [Policz koszt weekendu](https://app.aidamian.uk/portfolio/#pl/bikes) · [Rezerwacja w 23 sekundy](https://github.com/DamianTarnowski/SportRental/blob/877bc3bbd7a1ff97a0d3b5607425d20d04c234f4/docs/SHOWCASE.md#rezerwacja-na-telefonie) · [Algorytm](https://github.com/DamianTarnowski/SportRental/blob/877bc3bbd7a1ff97a0d3b5607425d20d04c234f4/SportRental.Admin/Services/Guards/InventoryAvailability.cs) · [Sprawdź 850 wariantów](https://github.com/DamianTarnowski/SportRental/blob/877bc3bbd7a1ff97a0d3b5607425d20d04c234f4/SportRental.Admin.Tests/Integration/SkiAvailabilityExampleTests.cs)
 
 ## Narzędzia AI
 
@@ -26,19 +26,19 @@ Ziarno to biblioteka dla .NET 10 i 11. Aplikacja zleca zadanie, na przykład odc
 
 Jak rozliczyć zadanie, gdy potwierdzenie kosztu przyjdzie za późno? W przykładzie z limitem jednego dolara po czterech minutach brakuje środków na kolejne zadanie. Po pięciu minutach to samo zadanie mieści się już w budżecie. Spóźniony koszt trafia do rozliczenia dokładnie raz.
 
-[Sprawdź limit jednego dolara](https://app.aidamian.uk/portfolio/#pl/budget) · [Przykład z dolarem](https://github.com/DamianTarnowski/ziarno-net/blob/5d5ee1690b28379b907cbd1cf7b1579bc3d5a170/samples/Budget/README.md) · [Zasady rozliczania kosztów](https://github.com/DamianTarnowski/ziarno-net/blob/5d5ee1690b28379b907cbd1cf7b1579bc3d5a170/docs/budgets.md) · [Użycie narzędzi](https://github.com/DamianTarnowski/ziarno-net/blob/5d5ee1690b28379b907cbd1cf7b1579bc3d5a170/samples/SafeTools/Program.cs)
+[Sprawdź limit jednego dolara](https://app.aidamian.uk/portfolio/#pl/budget) · [Przykład z dolarem](https://github.com/DamianTarnowski/ziarno-net/blob/179acbb98e3b190fcdbcd1f48b27f72594155012/samples/Budget/README.md) · [Zasady rozliczania kosztów](https://github.com/DamianTarnowski/ziarno-net/blob/179acbb98e3b190fcdbcd1f48b27f72594155012/docs/budgets.md) · [Użycie narzędzi](https://github.com/DamianTarnowski/ziarno-net/blob/179acbb98e3b190fcdbcd1f48b27f72594155012/samples/SafeTools/Program.cs)
 
 ### [LLM Memory](https://github.com/DamianTarnowski/llm-memory)
 
 Kilku asystentów może przez MCP korzystać ze wspólnej historii zapisanej w PostgreSQL. Podczas wyszukiwania notatka z dwoma drugimi miejscami potrafi wyprzedzić zwycięzców obu list. W przeglądarce możesz zmieniać pozycje i wagi, żeby sprawdzić, kiedy zmieni się kolejność.
 
-[Zmień ranking](https://app.aidamian.uk/portfolio/#pl/ranking) · [Zobacz potrójny remis](https://app.aidamian.uk/portfolio/#pl/ranking?rank=62) · [Kod łączenia wyników](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/src/Memory.Domain/SearchFusion.cs) · [Jak poprawka zmienia odpowiedź](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/README.pl.md#wypróbuj-bez-klucza-api)
+[Zmień ranking](https://app.aidamian.uk/portfolio/#pl/ranking) · [Zobacz potrójny remis](https://app.aidamian.uk/portfolio/#pl/ranking?rank=62) · [Kod łączenia wyników](https://github.com/DamianTarnowski/llm-memory/blob/ed2d43b25e19dde655b41e2bb9426b4334b850e2/src/Memory.Domain/SearchFusion.cs) · [Jak poprawka zmienia odpowiedź](https://github.com/DamianTarnowski/llm-memory/blob/ed2d43b25e19dde655b41e2bb9426b4334b850e2/README.pl.md#wypróbuj-bez-klucza-api)
 
 ### [LLMClient · Florencja czy Rzym?](https://github.com/DamianTarnowski/LLMClient)
 
 Na emulatorze Androida w trybie samolotowym Qwen2.5 0.5B dostał to samo pytanie o stolicę Włoch. W dwóch rozmowach wskazał różne miasta. W obu przypadkach lokalna notatka o Rzymie zawierała **5 z 6** słów z pytania. Porównaj ją z obiema odpowiedziami i sprawdź, dlaczego samo dopasowanie słów nie rozstrzyga, kto ma rację.
 
-[Zobacz obie odpowiedzi](https://github.com/DamianTarnowski/LLMClient/blob/1d7560ea13bb48f501b15871787099c4992d4965/docs/LOCAL_TRIAL.md#florencja-czy-rzym) · [Zbadaj polskie tokeny](https://app.aidamian.uk/portfolio/#pl/tokens) · [Wypróbuj na Androidzie](https://github.com/DamianTarnowski/LLMClient/blob/1d7560ea13bb48f501b15871787099c4992d4965/docs/ANDROID.md#po-polsku) · [C# i Rust](https://github.com/DamianTarnowski/LLMClient/blob/1d7560ea13bb48f501b15871787099c4992d4965/TokenizerRust/README.md#desktop-check)
+[Zobacz obie odpowiedzi](https://github.com/DamianTarnowski/LLMClient/blob/2f2561a6c49726c44b3ae81495e9992744ac2007/docs/LOCAL_TRIAL.md#florencja-czy-rzym) · [Zbadaj polskie tokeny](https://app.aidamian.uk/portfolio/#pl/tokens) · [Wypróbuj na Androidzie](https://github.com/DamianTarnowski/LLMClient/blob/2f2561a6c49726c44b3ae81495e9992744ac2007/docs/ANDROID.md#po-polsku) · [C# i Rust](https://github.com/DamianTarnowski/LLMClient/blob/2f2561a6c49726c44b3ae81495e9992744ac2007/TokenizerRust/README.md#desktop-check)
 
 ## Domowe laboratorium
 
@@ -48,7 +48,7 @@ Ustalam zasady badań. Agenci programistyczni prowadzą eksperymenty i opisują 
 
 Jeśli mówię asystentowi, że zmieniłem dentystę, powinien zaktualizować odpowiedź. A jeśli dentystę zmienił Marek? W pierwszych próbach modele często podawały mi wtedy nazwisko dentysty Marka. W kolejnym eksperymencie ćwiczenia na podobnych wiadomościach pomogły modelowi Qwen2.5-1.5B-Instruct.
 
-[Przewodnik po angielsku](https://github.com/DamianTarnowski/slad/blob/41c865964dac3581c7e137394fff0750fa4b7c45/docs/reader-guide.md) · [Próba z trzema wiadomościami](https://github.com/DamianTarnowski/slad/blob/41c865964dac3581c7e137394fff0750fa4b7c45/cards/E07-update-and-protect.md) · [Pierwsze wyniki](https://github.com/DamianTarnowski/slad/tree/41c865964dac3581c7e137394fff0750fa4b7c45/results/E07) · [Dalszy eksperyment](https://github.com/DamianTarnowski/slad/tree/41c865964dac3581c7e137394fff0750fa4b7c45/results/E11) · [Wyższy odsetek, mniej poprawnych nazwisk (EN)](https://github.com/DamianTarnowski/slad/blob/41c865964dac3581c7e137394fff0750fa4b7c45/docs/reader-guide.md#did-the-assistant-give-more-correct-names)
+[Przewodnik po angielsku](https://github.com/DamianTarnowski/slad/blob/e31a4286d09bd0258a8e9804542b6df0f56f0006/docs/reader-guide.md) · [Próba z trzema wiadomościami](https://github.com/DamianTarnowski/slad/blob/e31a4286d09bd0258a8e9804542b6df0f56f0006/cards/E07-update-and-protect.md) · [Pierwsze wyniki](https://github.com/DamianTarnowski/slad/tree/e31a4286d09bd0258a8e9804542b6df0f56f0006/results/E07) · [Dalszy eksperyment](https://github.com/DamianTarnowski/slad/tree/e31a4286d09bd0258a8e9804542b6df0f56f0006/results/E11) · [Wyższy odsetek, mniej poprawnych nazwisk (EN)](https://github.com/DamianTarnowski/slad/blob/e31a4286d09bd0258a8e9804542b6df0f56f0006/docs/reader-guide.md#did-the-assistant-give-more-correct-names)
 
 ### [Zakwas · Czy model staje się lepszym nauczycielem?](https://github.com/DamianTarnowski/zakwas)
 

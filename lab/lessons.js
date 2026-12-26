@@ -13,13 +13,13 @@ const Lessons = (()=>{
     bikes: ['RentSpot', 'Weekend prices', 'Ceny na weekend', 'SportRental', 'SportRental.Shared/Time/PolishRentalTime.cs']
   }
   const commits = {
-    "SportRental": "4ba7606feaf0b356b644929d612da8180ea3267c",
-    "WPFLLM": "53e4b4a24fb7289e1cf9bc23e6dac0c9b4a65207",
-    "llm-memory": "d62a0e9c7637cb15343e9245ca74f95006b683ad",
-    "RAGAdminPanel": "1cf817d66eaba9d454408486f391a7a0a355614a",
-    "ziarno-net": "5d5ee1690b28379b907cbd1cf7b1579bc3d5a170",
-    "BlobChatStorage": "1a65ee677ce606e4d4cdf4c324c7ae2ad193c8bf",
-    "LLMClient": "1d7560ea13bb48f501b15871787099c4992d4965"
+    "SportRental": "877bc3bbd7a1ff97a0d3b5607425d20d04c234f4",
+    "WPFLLM": "36aef9779e8344387d90aa3167f8d716d8ef9cf0",
+    "llm-memory": "ed2d43b25e19dde655b41e2bb9426b4334b850e2",
+    "RAGAdminPanel": "9f235f278ac3007ad90fb086e773f883bea40948",
+    "ziarno-net": "179acbb98e3b190fcdbcd1f48b27f72594155012",
+    "BlobChatStorage": "50d57155f26b09070a2a32822c3d3b26efe4ba34",
+    "LLMClient": "2f2561a6c49726c44b3ae81495e9992744ac2007"
 }
   const label = (id,lang) => entries[id][lang === 'pl' ? 2 : 1]
   function source(id) {

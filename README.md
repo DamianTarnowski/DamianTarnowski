@@ -16,7 +16,7 @@ A shop has three pairs. Two skiers return theirs at noon, just as two others pic
 
 The catalog runs on Blazor, .NET 11 and PostgreSQL. The test checks 850 combinations of return time, pickup time and cart status.
 
-**[Try a late return](https://app.aidamian.uk/portfolio/#en/skis?drop=13)** · [Price a weekend](https://app.aidamian.uk/portfolio/#en/bikes) · [23-second booking (PL)](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/docs/SHOWCASE.md#rezerwacja-na-telefonie) · [Read the algorithm](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/SportRental.Admin/Services/Guards/InventoryAvailability.cs) · [Check 850 scenarios](https://github.com/DamianTarnowski/SportRental/blob/4ba7606feaf0b356b644929d612da8180ea3267c/SportRental.Admin.Tests/Integration/SkiAvailabilityExampleTests.cs)
+**[Try a late return](https://app.aidamian.uk/portfolio/#en/skis?drop=13)** · [Price a weekend](https://app.aidamian.uk/portfolio/#en/bikes) · [23-second booking (PL)](https://github.com/DamianTarnowski/SportRental/blob/877bc3bbd7a1ff97a0d3b5607425d20d04c234f4/docs/SHOWCASE.md#rezerwacja-na-telefonie) · [Read the algorithm](https://github.com/DamianTarnowski/SportRental/blob/877bc3bbd7a1ff97a0d3b5607425d20d04c234f4/SportRental.Admin/Services/Guards/InventoryAvailability.cs) · [Check 850 scenarios](https://github.com/DamianTarnowski/SportRental/blob/877bc3bbd7a1ff97a0d3b5607425d20d04c234f4/SportRental.Admin.Tests/Integration/SkiAvailabilityExampleTests.cs)
 
 ## AI infrastructure
 
@@ -26,19 +26,19 @@ The catalog runs on Blazor, .NET 11 and PostgreSQL. The test checks 850 combinat
 
 A delayed receipt complicates the budget. In the one-dollar example the same job is refused after four minutes and accepted after five. The late charge still counts exactly once.
 
-[Test the $1 limit](https://app.aidamian.uk/portfolio/#en/budget) · [Run the one-dollar example](https://github.com/DamianTarnowski/ziarno-net/blob/5d5ee1690b28379b907cbd1cf7b1579bc3d5a170/samples/Budget/README.md) · [Budget rules](https://github.com/DamianTarnowski/ziarno-net/blob/5d5ee1690b28379b907cbd1cf7b1579bc3d5a170/docs/budgets.md) · [Tool example](https://github.com/DamianTarnowski/ziarno-net/blob/5d5ee1690b28379b907cbd1cf7b1579bc3d5a170/samples/SafeTools/Program.cs)
+[Test the $1 limit](https://app.aidamian.uk/portfolio/#en/budget) · [Run the one-dollar example](https://github.com/DamianTarnowski/ziarno-net/blob/179acbb98e3b190fcdbcd1f48b27f72594155012/samples/Budget/README.md) · [Budget rules](https://github.com/DamianTarnowski/ziarno-net/blob/179acbb98e3b190fcdbcd1f48b27f72594155012/docs/budgets.md) · [Tool example](https://github.com/DamianTarnowski/ziarno-net/blob/179acbb98e3b190fcdbcd1f48b27f72594155012/samples/SafeTools/Program.cs)
 
 ### [LLM Memory](https://github.com/DamianTarnowski/llm-memory)
 
 Several assistants can share a history through MCP and PostgreSQL. When they search it, a note that places second in two lists can beat both first-place results. You can change the ranks and weights to see where the order flips.
 
-[Change the ranking](https://app.aidamian.uk/portfolio/#en/ranking) · [See a three-way tie](https://app.aidamian.uk/portfolio/#en/ranking?rank=62) · [Scoring code](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/src/Memory.Domain/SearchFusion.cs) · [How a correction changes the answer](https://github.com/DamianTarnowski/llm-memory/blob/d62a0e9c7637cb15343e9245ca74f95006b683ad/README.md#try-the-demo)
+[Change the ranking](https://app.aidamian.uk/portfolio/#en/ranking) · [See a three-way tie](https://app.aidamian.uk/portfolio/#en/ranking?rank=62) · [Scoring code](https://github.com/DamianTarnowski/llm-memory/blob/ed2d43b25e19dde655b41e2bb9426b4334b850e2/src/Memory.Domain/SearchFusion.cs) · [How a correction changes the answer](https://github.com/DamianTarnowski/llm-memory/blob/ed2d43b25e19dde655b41e2bb9426b4334b850e2/README.md#try-the-demo)
 
 ### [LLMClient · Florence or Rome?](https://github.com/DamianTarnowski/LLMClient)
 
 An Android emulator in airplane mode ran Qwen2.5 0.5B. The same question about Italy’s capital got different answers in two conversations. A local note about Rome matched **5/6** words from the question in both cases. Read the passage alongside each reply to see why word overlap alone can’t settle the question.
 
-[Compare the screenshots](https://github.com/DamianTarnowski/LLMClient/blob/1d7560ea13bb48f501b15871787099c4992d4965/docs/LOCAL_TRIAL.md) · [Inspect Polish tokens](https://app.aidamian.uk/portfolio/#en/tokens) · [Try it on Android](https://github.com/DamianTarnowski/LLMClient/blob/1d7560ea13bb48f501b15871787099c4992d4965/docs/ANDROID.md) · [C# and Rust](https://github.com/DamianTarnowski/LLMClient/blob/1d7560ea13bb48f501b15871787099c4992d4965/TokenizerRust/README.md#desktop-check)
+[Compare the screenshots](https://github.com/DamianTarnowski/LLMClient/blob/2f2561a6c49726c44b3ae81495e9992744ac2007/docs/LOCAL_TRIAL.md) · [Inspect Polish tokens](https://app.aidamian.uk/portfolio/#en/tokens) · [Try it on Android](https://github.com/DamianTarnowski/LLMClient/blob/2f2561a6c49726c44b3ae81495e9992744ac2007/docs/ANDROID.md) · [C# and Rust](https://github.com/DamianTarnowski/LLMClient/blob/2f2561a6c49726c44b3ae81495e9992744ac2007/TokenizerRust/README.md#desktop-check)
 
 ## Home lab
 
@@ -48,7 +48,7 @@ I set the research rules. Coding agents run and document the experiments. We pub
 
 If I switch dentists, my assistant should update its answer. If *Mark* switches, the answer about me should stay the same. In the first test, models often used Mark’s new dentist for me too. Practising similar messages helped in a follow-up with Qwen2.5-1.5B-Instruct.
 
-[Reader’s guide](https://github.com/DamianTarnowski/slad/blob/41c865964dac3581c7e137394fff0750fa4b7c45/docs/reader-guide.md) · [The three-message test](https://github.com/DamianTarnowski/slad/blob/41c865964dac3581c7e137394fff0750fa4b7c45/cards/E07-update-and-protect.md) · [First results](https://github.com/DamianTarnowski/slad/tree/41c865964dac3581c7e137394fff0750fa4b7c45/results/E07) · [Follow-up](https://github.com/DamianTarnowski/slad/tree/41c865964dac3581c7e137394fff0750fa4b7c45/results/E11) · [When a higher rate meant fewer correct names](https://github.com/DamianTarnowski/slad/blob/41c865964dac3581c7e137394fff0750fa4b7c45/docs/reader-guide.md#did-the-assistant-give-more-correct-names)
+[Reader’s guide](https://github.com/DamianTarnowski/slad/blob/e31a4286d09bd0258a8e9804542b6df0f56f0006/docs/reader-guide.md) · [The three-message test](https://github.com/DamianTarnowski/slad/blob/e31a4286d09bd0258a8e9804542b6df0f56f0006/cards/E07-update-and-protect.md) · [First results](https://github.com/DamianTarnowski/slad/tree/e31a4286d09bd0258a8e9804542b6df0f56f0006/results/E07) · [Follow-up](https://github.com/DamianTarnowski/slad/tree/e31a4286d09bd0258a8e9804542b6df0f56f0006/results/E11) · [When a higher rate meant fewer correct names](https://github.com/DamianTarnowski/slad/blob/e31a4286d09bd0258a8e9804542b6df0f56f0006/docs/reader-guide.md#did-the-assistant-give-more-correct-names)
 
 ### [Zakwas · Can a model become a better teacher?](https://github.com/DamianTarnowski/zakwas)
 
