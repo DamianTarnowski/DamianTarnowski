@@ -217,6 +217,6 @@
   })
 
   shell()
-  $('fallback').hidden=true
+  $('fallback').remove()
   $('layout').hidden=false
 })()

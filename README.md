@@ -61,6 +61,7 @@ In one experiment, Qwen2.5-Coder-1.5B-Instruct went from 63.1% to 79.0% on famil
 - [**WPFLLM**](https://github.com/DamianTarnowski/WPFLLM) · [Which observatory gate opens after dark?](https://app.aidamian.uk/portfolio/#en/reader)
 - [**RAG Admin Panel**](https://github.com/DamianTarnowski/RAGAdminPanel) · [How much of a passage is new?](https://app.aidamian.uk/portfolio/#en/passages)
 - [**Blob Chat Storage**](https://github.com/DamianTarnowski/BlobChatStorage) · [What happens if the last part arrives first?](https://app.aidamian.uk/portfolio/#en/transfer)
+- [**Kombajn Testing**](https://github.com/DamianTarnowski/kombajn-testing) · Run isolated PostgreSQL tests per schema without Docker and shrink failing .NET 10/11 scenarios
 - [**.NET compiler report** · Compare the Windows and Ubuntu tables and read their limits](https://github.com/DamianTarnowski/runtime-async-span-repro/blob/26a82a80dcc5c7834b8e073fe342326bf73d4f6a/docs/reading-results.md)
 
 [All eight answers and reproduction steps](GUIDE.md) · [How I checked the examples](checks/README.md)

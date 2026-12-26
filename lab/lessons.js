@@ -107,7 +107,7 @@ const Lessons = (()=>{
         controls:`<div class="query">${t('Search prefix','Zapytanie')} <code>${escape(book.query)}</code></div>`+
           range('size',t('Available space','Dostępne miejsce'),run.limit+' B')+
           group(t('Evidence limit','Limit danych'),book.runs.map((r,i)=>button('size'+i,String(r.limit),{size:i,which:0},v.size===i)).join(''))+
-          `<p class="hint">${t('The byte limit includes the source reference and packaging.', 'Limit bajtów obejmuje cytat, odniesienie do źródła i zapis całego wyniku.')}</p>`,
+          `<p class="hint">${t('The byte limit includes the source reference and packaging.', 'Zapytanie „wejscie” (bez „ś”) celowo sprawdza dopasowanie do „wejście”. Limit bajtów obejmuje cytat, odniesienie do źródła i zapis całego wyniku.')}</p>`,
         drawing:`<div class="plot-head"><h2>${t('Evidence used','Rozmiar wyniku')}</h2><span>${run.bytes} / ${run.limit} B</span></div>`+
           bar(band('teal',100*run.bytes/run.limit))+
           (second?group(t('Source','Źródło'),run.items.map((quote,i)=>button('quote'+i,escape(book.sources[quote.source].name.replace('.txt','')),{which:i},i===v.which)).join('')):'')+
@@ -128,7 +128,9 @@ const Lessons = (()=>{
       const {points,common,winners} = Lab.ranking(v)
       const names = [t('Rental terms','Regulamin'), t('Collection desk','Stanowisko odbioru'),t('Trail map','Mapa tras')]
       const max = Math.max(...points)
-      const scores = points.map((value,i)=>{
+      const order = [0,1,2].sort((a,b)=>points[b]-points[a] || a-b)
+      const scores = order.map(i=>{
+        const value = points[i]
         const vector = [100*(60+v.rank),6100,0][i]
         const width = 100*vector/max
         return `<div class="score"><div class="caption"><strong>${names[i]}</strong><code>${num(value/common,6)}</code></div>
@@ -172,7 +174,7 @@ const Lessons = (()=>{
         adjust:t('Split the notes','Podziel tekst'),
         controls:range('overlap',t('Overlap limit','Limit powtórzenia'),String(12*v.overlap))+
           `<h3>${t('Choose a passage','Wybierz fragment')}</h3>`+
-          group(t('Passage','Fragment'), rows.map((row,i)=>button('part'+i,String(i+1),{selected:i},v.selected===i)).join(''))+
+          group(t('Passage','Fragment'), rows.map((row,i)=>button('part'+i,String(i+1),{selected:i},v.selected===i,'part')).join(''))+
           `<p class="hint">${t('The text limit is 216 UTF-16 units per passage. Try 0, 36 and 72 units of overlap.','Każdy fragment mieści do 216 jednostek UTF-16. Porównaj podział z limitem powtórzeń 0, 36 i 72.')}</p>`,
         drawing:`<div class="plot-head"><h2>${t('Passage','Fragment')} ${v.selected+1}</h2><code>[${from}, ${to})</code></div>
           <div class="legend">${key('amber',t(`${old} repeated`,`Powtórzone · ${old}`))}${key('teal',t(`${fresh} new`,`Nowe · ${fresh}`))}</div>
@@ -260,7 +262,9 @@ const Lessons = (()=>{
         story:t('A tokenizer turns text into a list of IDs. Pick a token to see which part of the original sentence it covers.',
           'Tokenizer zamienia tekst w listę identyfikatorów. Wybierz token i sprawdź, jaki fragment oryginału obejmuje.'),
         adjust:t('Choose a phrase','Wybierz tekst'),
-        controls:group(t('Samples','Próbki'),samples.tokens.map((r,i)=>button('phrase'+i,`<span lang="pl">${escape(r.text)}</span>`,{sample:i,chosen:i===1?2:1},v.sample===i,'phrase')).join('')),
+        controls:group(t('Samples','Próbki'),samples.tokens.map((r,i)=>button('phrase'+i,`<span lang="pl">${escape(r.text)}</span>`,{sample:i,chosen:i===1?2:1},v.sample===i,'phrase')).join(''))+
+          `<p class="hint">${t('Four pre-recorded samples from the Rust tokenizer (no live text input). Select any token to inspect its UTF-16 range.',
+            'Cztery zapisane próbki z tokenizera Rust (bez wpisywania własnego tekstu). Kliknij token, aby zobaczyć jego zakres UTF-16.')}</p>`,
         drawing:`<div class="plot-head"><h2>${t('Source text','Tekst źródłowy')}</h2><strong>${row.parts.length} ${t('IDs','ID')}</strong></div>
           <div class="token-text" lang="pl">${marked}</div>
           <div lang="pl" class="tokens">${pieces}</div>`,

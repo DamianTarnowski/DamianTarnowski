@@ -61,6 +61,7 @@ W jednym z eksperymentów Qwen2.5-Coder-1.5B-Instruct po treningu na własnych r
 - [**WPFLLM**](https://github.com/DamianTarnowski/WPFLLM) · [Którą bramą wejść nocą do obserwatorium?](https://app.aidamian.uk/portfolio/#pl/reader)
 - [**RAG Admin Panel**](https://github.com/DamianTarnowski/RAGAdminPanel) · [Ile tekstu powtarza się w dwóch fragmentach?](https://app.aidamian.uk/portfolio/#pl/passages)
 - [**Blob Chat Storage**](https://github.com/DamianTarnowski/BlobChatStorage) · [Co jeśli ostatnia część pliku dotrze pierwsza?](https://app.aidamian.uk/portfolio/#pl/transfer)
+- [**Kombajn Testing**](https://github.com/DamianTarnowski/kombajn-testing) · Izolowane testy PostgreSQL bez Dockera (osobny schemat na test) i minimalizacja padających scenariuszy w .NET 10/11
 - [**Raport o kompilatorze .NET** · Sprawdź, co wynika z porównania tabel dla Windows i Ubuntu](https://github.com/DamianTarnowski/runtime-async-span-repro/blob/26a82a80dcc5c7834b8e073fe342326bf73d4f6a/README.pl.md)
 
 [Osiem odpowiedzi i instrukcje uruchomienia](GUIDE.pl.md) · [Jak sprawdziłem przykłady](checks/README.md)

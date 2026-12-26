@@ -85,14 +85,14 @@ code {font-size:.875rem}
 .mast-inner,.brand,.tools,.language,.menu,.panel-top,.caption,.plot-head,.choices,.pair-stat,.legend,.explainer,.actions,footer,#paging {display:flex;align-items:center}
 .mast-inner {min-height:76px;gap:1.15rem}
 .mast a,.menu,#paging a,footer a,#reading a {display:inline-flex;align-items:center;gap:.45rem}
-.brand {gap:.68rem!important;font-size:1.18rem;line-height:1.08;letter-spacing:-.035em;font-weight:680;color:var(--ink)}
+.brand {gap:.68rem!important;min-height:44px;font-size:1.18rem;line-height:1.08;letter-spacing:-.035em;font-weight:680;color:var(--ink)}
 .brand:hover {text-decoration:none}
 .descriptor {border-left:1px solid var(--rule);padding-left:1.15rem;font-size:.95rem;color:var(--muted)}
 .tools {margin-left:auto;gap:1.65rem;font-size:.94rem;font-weight:560}
 #github {color:var(--ink);gap:.2rem;min-height:44px}
 #github svg,#reading svg,footer svg {width:1.05em}
 .language {padding:3px;border:1px solid var(--rule);border-radius:11px;background:var(--card);gap:2px}
-.language a {color:var(--muted);justify-content:center;min-height:34px;min-width:42px;border-radius:8px;font-size:.82rem;font-weight:660;letter-spacing:.03em}
+.language a {color:var(--muted);justify-content:center;min-height:44px;min-width:44px;border-radius:8px;font-size:.82rem;font-weight:660;letter-spacing:.03em}
 .language a[aria-current] {background:var(--nav);color:white}
 .language a:hover {box-shadow:0 0 0 1px var(--strong);text-decoration:none}
 .layout {display:grid;grid-template-columns:224px minmax(0,1fr);gap:clamp(25px,3.8vw,60px);padding-top:2.1rem}
@@ -153,6 +153,7 @@ h3 {font-size:.95rem;font-weight:550;margin-top:.75rem}
 .choices,.legend {flex-wrap:wrap;gap:.5rem}
 .choices .choice {flex:1 0 auto;min-width:38px;padding-inline:.63rem}
 .choices .phrase {flex-basis:100%}
+.choices .part {flex:0 0 auto;min-width:44px}
 .choice.primary {background:var(--nav);color:#fff;min-height:45px;border:0;font-size:.965rem}
 .choice.primary:hover {background:#155463}
 input[type=range] {width:100%;min-width:0;background:transparent;appearance:none;margin:0;height:40px;cursor:pointer;accent-color:var(--accent)}
@@ -292,7 +293,7 @@ footer a {font-weight:550;min-height:40px}
   .brand {font-size:1.02rem;gap:.45rem!important}
   .brand img {width:30px;height:30px}
   #github {display:none}
-  .language a {min-width:37px;min-height:32px}
+  .language a {min-width:44px;min-height:44px}
   .layout {padding-top:.23rem}
   #rail {margin-bottom:.28rem}
   #nav #examples {grid-template-columns:1fr}
